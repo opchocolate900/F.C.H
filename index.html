@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>CyberLab | آزمایشگاه امنیت</title>
+<style>
+:root{--bg:#090d18;--panel:#111a2b;--panel2:#0d1524;--line:#24334c;--text:#eef4ff;--muted:#9aabc4;--cyan:#42e8d2;--blue:#6c8cff;--green:#57e39a;--red:#ff6b7b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#142a45 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0 24px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#07111d;font-size:23px}
+.brand small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:3px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#17243a;color:var(--text);padding:11px 16px;border-radius:11px;font-weight:700}.btn:hover{border-color:var(--cyan)}.btn.primary{background:linear-gradient(100deg,#36d9c6,#7190ff);color:#07111d;border:0}.btn.ghost{background:transparent}
+main{padding:30px 0}.hero{display:grid;grid-template-columns:1.35fr .85fr;gap:20px;align-items:stretch}.card{background:linear-gradient(145deg,#142139,#0e1728);border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 16px 45px #0003}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:1px}.hero h1{font-size:clamp(28px,5vw,48px);line-height:1.45;margin:12px 0}.hero p{color:var(--muted);line-height:2}.hero-art{min-height:260px;display:grid;place-items:center;position:relative;overflow:hidden}.orb{width:180px;height:180px;border-radius:50%;border:1px solid #42e8d255;box-shadow:0 0 55px #42e8d222,inset 0 0 45px #42e8d222;display:grid;place-items:center;font-size:72px;color:var(--cyan);position:relative}.orb:before,.orb:after{content:"";position:absolute;inset:-22px;border:1px dashed #6c8cff88;border-radius:50%;animation:spin 22s linear infinite}.orb:after{inset:-43px;animation-direction:reverse;animation-duration:30s;border-color:#42e8d255}@keyframes spin{to{transform:rotate(360deg)}}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:32px 0 14px}.section-title h2{font-size:20px;margin:0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px}.tile .ico{font-size:25px}.tile h3{margin:10px 0 7px}.tile p{color:var(--muted);line-height:1.8;font-size:13px}.tag{display:inline-block;border:1px solid #285c60;color:var(--cyan);border-radius:30px;padding:5px 9px;font-size:11px}
+.authbox{max-width:460px;margin:25px auto}.authbox h2{margin-top:0}.field{display:block;margin:15px 0}.field span{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}.field input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#091322;color:var(--text);outline:none}.field input:focus{border-color:var(--cyan)}.full{width:100%;margin-top:8px}.switch{text-align:center;color:var(--muted);margin-top:18px;font-size:13px}.link{color:var(--cyan);cursor:pointer;text-decoration:underline}.notice{font-size:12px;color:#e6c982;line-height:1.9;background:#3a2c17;padding:12px;border-radius:10px;margin-top:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:var(--panel2);border:1px solid var(--line);padding:16px;border-radius:14px}.stat b{font-size:25px;display:block;color:var(--cyan);margin-bottom:5px}
+.challenge{display:flex;align-items:center;justify-content:space-between;gap:12px}.challenge button{white-space:nowrap}.challenge.done{opacity:.7}.challenge.done .tag{color:var(--green);border-color:#326b50}
+.lab{margin-top:15px;padding:17px;border-radius:14px;background:#091322;border:1px solid var(--line)}.lab input{width:100%;margin:10px 0;padding:12px;border-radius:9px;border:1px solid var(--line);background:#111c2e;color:var(--text)}.result{min-height:24px;color:var(--green);font-size:13px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px;line-height:1.9;margin-top:35px}
+.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:20px;background:#172a3d;border:1px solid var(--cyan);padding:12px 17px;border-radius:12px;display:none;z-index:5}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{min-height:210px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.wrap{padding:15px}.nav .btn{padding:9px 11px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">⌘</div><div>CyberLab<small>آزمایشگاه یادگیری امنیت سایبری</small></div></div>
+ <nav class="nav" id="topNav"><button class="btn ghost" onclick="showHome()">خانه</button><button class="btn" onclick="showAuth('login')">ورود</button><button class="btn primary" onclick="showAuth('register')">ثبت‌نام</button></nav>
+</header>
+<main>
+<section id="homeView">
+ <div class="hero">
+  <div class="card">
+   <div class="eyebrow">LEARN • PRACTICE • SECURE</div>
+   <h1>امنیت رو یاد بگیر؛<br><span style="color:var(--cyan)">هوشمندانه تمرین کن.</span></h1>
+   <p>به CyberLab خوش اومدی؛ یک محیط آموزشی برای شناخت مفاهیم امنیت وب، تمرین سناریوهای ساختگی و یادگیری روش‌های امن‌سازی سایت.</p>
+   <button class="btn primary" onclick="showAuth('register')">ساخت حساب آزمایشی ←</button>
+   <button class="btn ghost" onclick="showAuth('login')">ورود به حساب</button>
+  </div>
+  <div class="card hero-art"><div class="orb">⌘</div></div>
+ </div>
+ <div class="section-title"><h2>داخل CyberLab چه خبره؟</h2><span class="tag">نسخه آموزشی</span></div>
+ <div class="grid">
+  <div class="tile"><div class="ico">🧩</div><h3>چالش‌های تعاملی</h3><p>با مسئله‌های ساختگی، مفاهیم امنیتی رو مرحله‌به‌مرحله یاد بگیر.</p></div>
+  <div class="tile"><div class="ico">🛡️</div><h3>یادگیری دفاع</h3><p>با اعتبارسنجی ورودی، رمزهای قوی و اصول محافظت از حساب آشنا شو.</p></div>
+  <div class="tile"><div class="ico">📊</div><h3>پیشرفت شخصی</h3><p>امتیاز و چالش‌های تکمیل‌شده‌ات رو در داشبورد ببین.</p></div>
+ </div>
+ <div class="notice">این نسخه یک دمو فرانت‌اند است. حساب‌ها فقط در همین مرورگر و به‌صورت آزمایشی نگه‌داری می‌شوند؛ برای کاربران واقعی، ورود امن و پایگاه‌داده سمت سرور لازم است.</div>
+</section>
+
+<section id="authView" class="hidden">
+ <div class="card authbox">
+  <div class="eyebrow">CYBERLAB ACCOUNT</div>
+  <h2 id="authTitle">ساخت حساب</h2>
+  <p class="muted" id="authDesc">برای ورود به آزمایشگاه، حساب آزمایشی بساز.</p>
+  <form id="authForm">
+   <label class="field"><span>نام کاربری</span><input id="username" minlength="3" maxlength="24" autocomplete="username" required placeholder="مثلاً cyber_user"></label>
+   <label class="field"><span>رمز عبور</span><input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="حداقل ۶ نویسه"></label>
+   <button class="btn primary full" id="authSubmit" type="submit">ثبت‌نام</button>
+  </form>
+  <div class="switch" id="authSwitch">حساب داری؟ <span class="link" onclick="showAuth('login')">وارد شو</span></div>
+  <div class="notice">اطلاعات ورود این دمو روی همین دستگاه ذخیره می‌شود. از رمز واقعی یا رمز حساب‌های دیگر استفاده نکن.</div>
+  <p style="text-align:center"><span class="link" onclick="showHome()">بازگشت به خانه</span></p>
+ </div>
+</section>
+
+<section id="dashView" class="hidden">
+ <div class="section-title"><div><div class="eyebrow">YOUR SPACE</div><h2>خوش اومدی، <span id="welcomeName"></span> 👋</h2></div><button class="btn ghost" onclick="logout()">خروج</button></div>
+ <p class="muted">اینجا می‌تونی چالش‌های آموزشی رو انجام بدی و پیشرفتت رو ببینی.</p>
+ <div class="stats"><div class="stat"><b id="score">۰</b><span class="muted">امتیاز</span></div><div class="stat"><b id="completed">۰</b><span class="muted">چالش تکمیل‌شده</span></div><div class="stat"><b>۳</b><span class="muted">چالش موجود</span></div></div>
+ <div class="section-title"><h2>چالش‌های آزمایشگاه</h2><span class="tag">کاملاً شبیه‌سازی‌شده</span></div>
+ <div class="grid" style="grid-template-columns:1fr">
+  <div class="tile challenge" id="c1"><div><span class="tag">مبتدی • ۲۰ امتیاز</span><h3>🔐 رمز عبور قوی</h3><p>کدام رمز نمونه، طول و تنوع بیشتری دارد؟</p></div><button class="btn primary" onclick="openChallenge(1)">شروع</button></div>
+  <div class="tile challenge" id="c2"><div><span class="tag">مبتدی • ۲۰ امتیاز</span><h3>🧼 پاک‌سازی ورودی</h3><p>چرا نباید ورودی کاربر را بدون بررسی نمایش داد؟</p></div><button class="btn primary" onclick="openChallenge(2)">شروع</button></div>
+  <div class="tile challenge" id="c3"><div><span class="tag">مبتدی • ۲۰ امتیاز</span><h3>🛡️ ورود امن</h3><p>کدام گزینه برای نگه‌داری رمز عبور مناسب‌تر است؟</p></div><button class="btn primary" onclick="openChallenge(3)">شروع</button></div>
+ </div>
+ <div class="lab hidden" id="challengeBox"><div class="challenge"><h3 id="challengeTitle">تمرین</h3><button class="btn ghost" onclick="closeChallenge()">بستن ×</button></div><p id="challengeQuestion" class="muted"></p><div id="challengeOptions"></div><div id="challengeResult" class="result"></div></div>
+</section>
+</main>
+<footer>CyberLab یک پروژه نمایشی و آموزشی است. فقط در محیط‌هایی تمرین کن که مالک آن هستی یا مجوز روشن و مشخص برای آزمایش آن‌ها داری.<br>© 2026 CyberLab • ساخته‌شده برای یادگیری مسئولانه</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let mode='register', activeChallenge=0;
+const readUsers=()=>{try{return JSON.parse(localStorage.getItem('cyberlab_users')||'{}')}catch{return {}}};
+const readProgress=()=>{try{return JSON.parse(localStorage.getItem('cyberlab_progress')||'{}')}catch{return {}}};
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function hideViews(){['homeView','authView','dashView'].forEach(x=>$(x).classList.add('hidden'))}
+function showHome(){hideViews();$('homeView').classList.remove('hidden')}
+function showAuth(m){mode=m;hideViews();$('authView').classList.remove('hidden');$('authTitle').textContent=m==='register'?'ساخت حساب جدید':'ورود به CyberLab';$('authDesc').textContent=m==='register'?'برای ورود به آزمایشگاه، حساب آزمایشی بساز.':'اطلاعات حساب آزمایشی‌ات را وارد کن.';$('authSubmit').textContent=m==='register'?'ثبت‌نام':'ورود';$('authSwitch').innerHTML=m==='register'?'حساب داری؟ <span class="link" onclick="showAuth(\\'login\\')">وارد شو</span>':'حساب نداری؟ <span class="link" onclick="showAuth(\\'register\\')">ثبت‌نام کن</span>'}
+async function hash(s){const data=new TextEncoder().encode(s);const digest=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('username').value.trim(),pass=$('password').value;if(name.length<3||pass.length<6){toast('نام کاربری یا رمز عبور کوتاه است.');return}const users=readUsers(),key=name.toLowerCase(),hashed=await hash(pass);if(mode==='register'){if(users[key]){toast('این نام کاربری قبلاً ثبت شده.');return}users[key]={name,hash:hashed};localStorage.setItem('cyberlab_users',JSON.stringify(users));sessionStorage.setItem('cyberlab_session',key);toast('حساب آزمایشی ساخته شد!');showDashboard()}else{if(!users[key]||users[key].hash!==hashed){toast('نام کاربری یا رمز عبور اشتباه است.');return}sessionStorage.setItem('cyberlab_session',key);showDashboard()}});
+function currentKey(){return sessionStorage.getItem('cyberlab_session')}
+function showDashboard(){const key=currentKey(),u=readUsers()[key];if(!u){showAuth('login');return}hideViews();$('dashView').classList.remove('hidden');$('welcomeName').textContent=u.name;renderProgress()}
+function renderProgress(){const p=readProgress()[currentKey()]||[];$('score').textContent=String(p.length*20).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);$('completed').textContent=String(p.length).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);[1,2,3].forEach(n=>{const el=$('c'+n);el.classList.toggle('done',p.includes(n));el.querySelector('button').textContent=p.includes(n)?'انجام شد ✓':'شروع'})}
+function logout(){sessionStorage.removeItem('cyberlab_session');showHome();toast('از حساب خارج شدی.')}
+const challenges={
+1:{title:'رمز عبور قوی',q:'کدام گزینه از نظر طول و تنوع نویسه‌ها انتخاب بهتری است؟',opts:['12345678','cyberlab','T7!mQ9#vLp2'],correct:2,why:'در این مثال، رمز طولانی‌تر و ترکیبی انتخاب مناسب‌تری است؛ برای حساب واقعی از مدیر رمز عبور استفاده کن.'},
+2:{title:'پاک‌سازی ورودی',q:'اگر سایت متن واردشده توسط کاربر را نمایش می‌دهد، بهترین کار چیست؟',opts:['نمایش مستقیم و بدون بررسی','اعتبارسنجی ورودی و نمایش امن به‌صورت متن','اعتماد به همه کاربران'],correct:1,why:'اعتبارسنجی و کدگذاری خروجی متناسب با محل نمایش، به کاهش خطر تزریق محتوا کمک می‌کند.'},
+3:{title:'ورود امن',q:'برای نگه‌داری رمز عبور کاربران در سرور کدام روش مناسب‌تر است؟',opts:['ذخیره متن ساده','رمزگذاری برگشت‌پذیر ساده','هش مخصوص رمز عبور با salt مانند Argon2id'],correct:2,why:'رمزها باید با الگوریتم تخصصی هش رمز عبور و salt یکتا نگه‌داری شوند؛ نه به‌صورت متن ساده.'}
+};
+function openChallenge(n){activeChallenge=n;const c=challenges[n];$('challengeBox').classList.remove('hidden');$('challengeTitle').textContent=c.title;$('challengeQuestion').textContent=c.q;$('challengeResult').textContent='';$('challengeOptions').innerHTML='';c.opts.forEach((v,i)=>{const b=document.createElement('button');b.className='btn';b.style.cssText='display:block;width:100%;text-align:right;margin:8px 0';b.textContent=v;b.onclick=()=>answer(i);$('challengeOptions').appendChild(b)});$('challengeBox').scrollIntoView({behavior:'smooth',block:'center'})}
+function answer(i){const c=challenges[activeChallenge],p=readProgress(),key=currentKey();if(i===c.correct){let done=p[key]||[];if(!done.includes(activeChallenge)){done.push(activeChallenge);p[key]=done;localStorage.setItem('cyberlab_progress',JSON.stringify(p));renderProgress()}$('challengeResult').textContent='آفرین! پاسخ درست بود. '+c.why}else{$('challengeResult').textContent='این گزینه درست نیست؛ دوباره فکر کن و امتحان کن.'}}
+function closeChallenge(){$('challengeBox').classList.add('hidden')}
+if(currentKey())showDashboard();else showHome();
+</script>
+</body></html>
